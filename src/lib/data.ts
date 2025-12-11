@@ -74,5 +74,53 @@ export const KOST_DATA: ({ image_id: string } & Omit<Kost, 'imageUrl'>)[] = [
     "facilities": ["3 Kamar Tidur", "Garasi", "Dapur Luas"],
     "userId": "dummy-user-3",
     "image_id": "house-exterior"
+  },
+  {
+    "id": "static-7",
+    "title": "Kost Putri Bulanan Blimbing, Bersih & Tenang",
+    "type": "SEWA_BARU",
+    "price": 900000,
+    "period": "Per Bulan",
+    "area": "Blimbing",
+    "address": "Jl. LA Sucipto Gg. 2A",
+    "facilities": ["KM Dalam", "Dapur Bersama", "WiFi"],
+    "userId": "dummy-user-1",
+    "image_id": "modern-apartment"
+  },
+  {
+    "id": "static-8",
+    "title": "Oper Kredit Kost Eksklusif Putra Klojen",
+    "type": "OPER_KREDIT",
+    "price": 4500000,
+    "period": "Sisa 6 Bulan",
+    "area": "Klojen",
+    "address": "Jl. Kawi Atas No. 30",
+    "facilities": ["AC", "KM Dalam", "Springbed", "Parkir Mobil"],
+    "userId": "dummy-user-2",
+    "image_id": "kost-dieng"
+  },
+  {
+    "id": "static-9",
+    "title": "Dicari Pengganti Kost Cowok Dekat Polinema",
+    "type": "CARI_PENGGANTI",
+    "price": 1000000,
+    "period": "Sisa 2 bulan",
+    "area": "Lowokwaru",
+    "address": "Jl. Kalpataru No. 11",
+    "facilities": ["Kasur", "Meja", "Lemari"],
+    "userId": "dummy-user-3",
+    "image_id": "kost-sigura"
+  },
+  {
+    "id": "static-10",
+    "title": "Kost Baru & Murah di Kedungkandang",
+    "type": "SEWA_BARU",
+    "price": 550000,
+    "period": "Per Bulan",
+    "area": "Kedungkandang",
+    "address": "Jl. Mayjen Sungkono Gg. 5",
+    "facilities": ["KM Luar", "Parkir Motor"],
+    "userId": "dummy-user-1",
+    "image_id": "default-listing"
   }
 ];

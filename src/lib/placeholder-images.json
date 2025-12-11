@@ -35,6 +35,12 @@
       "description": "A modern minimalist house exterior.",
       "imageUrl": "https://images.unsplash.com/photo-1568605114967-8130f3a36994?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxob3VzZSUyMGV4dGVyaW9yfGVufDB8fHx8MTc2NTQ1MjgwOXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "house exterior"
+    },
+    {
+      "id": "modern-apartment",
+      "description": "A modern apartment building.",
+      "imageUrl": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBhcGFydG1lbnR8ZW58MHx8fHwxNzY1NDg1MjYwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern apartment"
     }
   ]
 }
