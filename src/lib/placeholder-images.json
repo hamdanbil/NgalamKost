@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "kost-suhat",
+      "description": "Exterior of a boarding house in Soekarno Hatta area.",
+      "imageUrl": "https://images.unsplash.com/photo-1717565813196-8944b57877f8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxidWlsZGluZyUyMGV4dGVyaW9yfGVufDB8fHx8MTc2NTM2MjA1M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "building exterior"
+    },
+    {
+      "id": "kost-sigura",
+      "description": "A simple room interior in a boarding house.",
+      "imageUrl": "https://images.unsplash.com/photo-1585128792020-803d29415281?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxyb29tJTIwaW50ZXJpb3J8ZW58MHx8fHwxNzY1NDA1ODMyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "room interior"
+    },
+    {
+      "id": "paviliun-umm",
+      "description": "A pavilion for rent near a university.",
+      "imageUrl": "https://images.unsplash.com/photo-1523217582562-09d0def993a6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxob3VzZSUyMGV4dGVyaW9yfGVufDB8fHx8MTc2NTM2MjgzNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "house exterior"
+    },
+    {
+      "id": "kost-dieng",
+      "description": "An exclusive boarding house with a modern look.",
+      "imageUrl": "https://images.unsplash.com/photo-1615406020658-6c4b805f1f30?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBidWlsZGluZ3xlbnwwfHx8fDE3NjUzOTY4Njd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern building"
+    },
+    {
+      "id": "default-listing",
+      "description": "A generic placeholder for a new listing.",
+      "imageUrl": "https://images.unsplash.com/photo-1653846566698-6775cb53cd43?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxob3VzZSUyMGFwYXJ0bWVudHxlbnwwfHx8fDE3NjU0NDU5Mzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "house apartment"
+    }
+  ]
 }
