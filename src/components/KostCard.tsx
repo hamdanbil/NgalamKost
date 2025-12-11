@@ -5,11 +5,10 @@ import { Badge } from '@/components/ui/badge';
 import { formatPrice } from '@/lib/utils';
 import type { Kost } from '@/lib/types';
 import type { ImagePlaceholder } from '@/lib/placeholder-images';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 interface KostCardProps {
   kost: Kost;
-  defaultImage?: ImagePlaceholder;
+  defaultImage?: ImagePlaceholder; // Can be optional now
 }
 
 const typeInfo: Record<
@@ -32,23 +31,23 @@ const typeInfo: Record<
 };
 
 export function KostCard({ kost, defaultImage }: KostCardProps) {
-  const { title, type, price, period, area, image_id } = kost;
-  const image_data = PlaceHolderImages.find((img) => img.id === image_id) || defaultImage;
+  const { title, type, price, period, area, imageUrl } = kost;
+  const imageSrc = imageUrl || defaultImage?.imageUrl;
   const info = typeInfo[type];
 
   return (
     <Card className="flex flex-col overflow-hidden transition-transform duration-300 ease-in-out hover:-translate-y-2 hover:shadow-xl">
       <CardHeader className="relative p-0">
         <div className="aspect-[3/2] w-full">
-            {image_data && (
-                <Image
-                    src={image_data.imageUrl}
-                    alt={title}
-                    fill
-                    className="object-cover"
-                    data-ai-hint={image_data.imageHint}
-                />
-            )}
+          {imageSrc && (
+            <Image
+              src={imageSrc}
+              alt={title}
+              fill
+              className="object-cover"
+              data-ai-hint="house apartment"
+            />
+          )}
         </div>
         <div className="absolute top-2 left-2 flex flex-col gap-1">
           <Badge className={`${info.badgeClass} text-xs font-bold`}>

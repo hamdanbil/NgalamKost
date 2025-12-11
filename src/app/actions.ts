@@ -1,11 +1,11 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { collection, addDoc, getDocs, Timestamp } from 'firebase/firestore';
+import { collection, Timestamp } from 'firebase/firestore';
 import { z } from 'zod';
-
-import { db } from '@/lib/firebase/config';
-import type { Kost } from '@/lib/types';
+import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { initializeFirebase } from '@/firebase';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const KostSchema = z.object({
   title: z.string().min(5, 'Title must be at least 5 characters'),
@@ -14,7 +14,6 @@ const KostSchema = z.object({
   period: z.string().min(1, 'Period is required'),
   area: z.string().min(3, 'Area is required'),
   address: z.string().min(10, 'Address must be at least 10 characters'),
-  image_id: z.string().default('default-listing'),
 });
 
 export type State = {
@@ -30,11 +29,11 @@ export type State = {
 };
 
 export async function addKostListing(
-  authorId: string,
+  userId: string,
   prevState: State,
   formData: FormData
 ): Promise<State> {
-  if (!authorId) {
+  if (!userId) {
     return { message: 'Authentication error: User not found.' };
   }
 
@@ -54,13 +53,18 @@ export async function addKostListing(
     };
   }
 
+  const { firestore } = initializeFirebase();
+  const defaultImage = PlaceHolderImages.find(img => img.id === 'default-listing');
+
   try {
     const docData = {
-        ...validatedFields.data,
-        authorId,
-        createdAt: Timestamp.now(),
+      ...validatedFields.data,
+      userId,
+      createdAt: Timestamp.now(),
+      imageUrl: defaultImage?.imageUrl || '',
     };
-    await addDoc(collection(db, 'listings'), docData);
+    // Use non-blocking write
+    addDocumentNonBlocking(collection(firestore, 'kosts'), docData);
   } catch (e) {
     console.error('Error adding document: ', e);
     return {
@@ -70,29 +74,4 @@ export async function addKostListing(
 
   revalidatePath('/');
   return { message: 'Listing created successfully!' };
-}
-
-export async function getKostListings(): Promise<Kost[]> {
-    try {
-        const querySnapshot = await getDocs(collection(db, "listings"));
-        const listings: Kost[] = [];
-        querySnapshot.forEach((doc) => {
-            const data = doc.data();
-            listings.push({
-                id: doc.id,
-                title: data.title,
-                type: data.type,
-                price: data.price,
-                period: data.period,
-                area: data.area,
-                address: data.address,
-                image_id: data.image_id || 'default-listing',
-                authorId: data.authorId
-            });
-        });
-        return listings;
-    } catch (error) {
-        console.error("Error fetching listings: ", error);
-        return [];
-    }
 }

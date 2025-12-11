@@ -1,6 +1,8 @@
 import type { Kost } from './types';
 
-export const KOST_DATA: Kost[] = [
+// Note: `image_id` is used here to map to placeholder images, but the `Kost` type uses `imageUrl`.
+// The mapping happens in the `Home` component.
+export const KOST_DATA: ({ image_id: string } & Omit<Kost, 'imageUrl'>)[] = [
   {
     "id": "static-1",
     "title": "Butuh Cepat! Oper Kredit Kost Putri Suhat (Sisa 4 Bulan)",

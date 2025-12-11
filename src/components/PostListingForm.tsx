@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
+import { useRouter } from 'next/navigation';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -24,6 +25,7 @@ export function PostListingForm({ userId }: { userId: string }) {
   const addKostListingWithUserId = addKostListing.bind(null, userId);
   const [state, dispatch] = useFormState(addKostListingWithUserId, initialState);
   const { toast } = useToast();
+  const router = useRouter();
 
   useEffect(() => {
     if (state.message) {
@@ -34,11 +36,14 @@ export function PostListingForm({ userId }: { userId: string }) {
           description: state.message,
         });
       } else {
-        // This could be a success message, but we'll stick to error toasts per instructions
-        // For now, we handle success via redirect or UI change in the future.
+        toast({
+            title: 'Success!',
+            description: state.message,
+        });
+        router.push('/');
       }
     }
-  }, [state, toast]);
+  }, [state, toast, router]);
 
   return (
     <form action={dispatch} className="space-y-6">

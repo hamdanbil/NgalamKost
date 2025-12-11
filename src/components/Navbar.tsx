@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { LogIn, LogOut, PlusCircle, User as UserIcon } from 'lucide-react';
-import { useAuth } from '@/hooks/useAuth';
+import { useUser, useAuth as useFirebaseAuth } from '@/firebase';
+import { GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
@@ -16,7 +17,29 @@ import {
 import { Skeleton } from './ui/skeleton';
 
 export function Navbar() {
-  const { user, loading, signInWithGoogle, logout } = useAuth();
+  const { user, isUserLoading } = useUser();
+  const auth = useFirebaseAuth();
+
+  const signInWithGoogle = async () => {
+    const provider = new GoogleAuthProvider();
+    try {
+      if (auth) {
+        await signInWithPopup(auth, provider);
+      }
+    } catch (error) {
+      console.error('Error signing in with Google', error);
+    }
+  };
+
+  const logout = async () => {
+    try {
+      if (auth) {
+        await signOut(auth);
+      }
+    } catch (error) {
+      console.error('Error signing out', error);
+    }
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -28,7 +51,7 @@ export function Navbar() {
         </Link>
         <div className="flex flex-1 items-center justify-end space-x-4">
           <nav className="flex items-center space-x-1">
-            {loading ? (
+            {isUserLoading ? (
               <Skeleton className="h-10 w-24 rounded-md" />
             ) : user ? (
               <DropdownMenu>

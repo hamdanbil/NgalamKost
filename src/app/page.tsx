@@ -2,13 +2,9 @@ import { Navbar } from '@/components/Navbar';
 import { SearchIcon } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { KOST_DATA } from '@/lib/data';
-import { KostCard } from '@/components/KostCard';
-import { getKostListings } from './actions';
-import type { Kost } from '@/lib/types';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { KostListings } from '@/components/KostListings';
 
-async function Search() {
+function Search() {
   return (
     <div className="mx-auto mt-8 flex w-full max-w-2xl items-center space-x-2 rounded-full bg-card p-2 shadow-lg">
       <Input
@@ -28,15 +24,7 @@ async function Search() {
   );
 }
 
-export default async function Home() {
-  const firestoreListings = await getKostListings();
-  
-  const allListings: Kost[] = [...KOST_DATA, ...firestoreListings];
-
-  const uniqueListings = Array.from(new Map(allListings.map(item => [item.id, item])).values());
-  
-  const defaultImage = PlaceHolderImages.find(img => img.id === 'default-listing');
-
+export default function Home() {
   return (
     <div className="flex min-h-screen w-full flex-col">
       <Navbar />
@@ -59,11 +47,7 @@ export default async function Home() {
             <h2 className="mb-8 text-center font-headline text-3xl font-bold tracking-tighter sm:text-4xl">
               Listing Terbaru
             </h2>
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {uniqueListings.map((kost) => (
-                <KostCard key={kost.id} kost={kost} defaultImage={defaultImage} />
-              ))}
-            </div>
+            <KostListings />
           </div>
         </section>
       </main>

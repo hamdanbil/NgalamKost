@@ -9,6 +9,6 @@ export type Kost = {
   area: string;
   address?: string;
   facilities?: string[];
-  image_id: string; // references placeholder-images.json
-  authorId?: string;
+  imageUrl: string; // Now a direct URL, not an ID
+  userId?: string;
 };
