@@ -1,0 +1,146 @@
+/**
+ * This ruleset defines the security model for the NgalamKost application.
+ *
+ * Core Philosophy:
+ * The security model is a hybrid approach. User profile data is strictly private and
+ * follows a user-ownership model, where only the authenticated user can access their
+ * own information. In contrast, 'Kost' (housing) listings are public for anyone to
+ * read, but write operations (create, update, delete) are restricted to the
+ * authenticated owner of the listing.
+ *
+ * Data Structure:
+ * The data is organized into two main top-level collections:
+ * 1. /users/{userId}: Stores private user profile documents. Access is locked
+ *    down to the specific user ID in the path.
+ * 2. /kosts/{kostId}: Stores all public Kost listings. Authorization for writes
+ *    is handled via a 'userId' field within each document.
+ *
+ * Key Security Decisions:
+ * - User Enumeration is Disallowed: Listing the /users collection is explicitly
+ *   forbidden to protect user privacy.
+ * - Public Read-Only Data: The /kosts collection is publicly readable by anyone,
+ *   including unauthenticated visitors, to allow browsing of listings.
+ * - Owner-Only Writes: All write operations on user profiles and kost listings are
+ *   strictly limited to the authenticated owner.
+ * - Default Deny: All paths not explicitly matched are inaccessible.
+ *
+ * Denormalization for Authorization:
+ * To ensure fast and secure authorization checks, each document in the `/kosts`
+ * collection contains a `userId` field. This denormalizes the ownership information
+ * directly onto the document, allowing security rules to validate write permissions
+ * without performing costly and slow `get()` calls to other documents.
+ *
+ * Structural Segregation:
+ * User data is structurally segregated into the `/users` collection, keeping it
+ * entirely separate from the publicly-accessible `/kosts` collection. This clear
+ * separation simplifies security rules and improves query performance for public
+ * data while ensuring private data remains secure.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ----------------------------------------------------------------------
+    // Helper Functions
+    // ----------------------------------------------------------------------
+
+    /**
+     * Checks if the user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * Checks if the requesting user's UID matches the provided userId.
+     * Ensures the user is authenticated.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * Checks for ownership on an existing document. Used for update and delete
+     * to prevent operations on non-existent data.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    // ----------------------------------------------------------------------
+    // Validation Functions
+    // ----------------------------------------------------------------------
+
+    /**
+     * Validates that the user's UID is set correctly in their own user document
+     * during creation. This enforces path and data consistency.
+     */
+    function isValidUserCreate(userId) {
+      return request.resource.data.id == userId;
+    }
+
+    /**
+     * Ensures critical relational fields in a User document are immutable.
+     */
+    function isImmutableUserFields() {
+      return request.resource.data.id == resource.data.id;
+    }
+    
+    /**
+     * Validates that the new Kost listing's ownership field (`userId`)
+     * matches the creator's authenticated UID.
+     */
+    function isValidKostCreate() {
+      return isSignedIn() && request.resource.data.userId == request.auth.uid;
+    }
+    
+    /**
+     * Ensures the ownership field (`userId`) of a Kost listing cannot be
+     * changed after creation.
+     */
+    function isImmutableKostFields() {
+      return request.resource.data.userId == resource.data.userId;
+    }
+
+    // ----------------------------------------------------------------------
+    // Collection: users
+    // ----------------------------------------------------------------------
+
+    /**
+     * @description Manages user profile documents. Access is strictly limited to the document owner.
+     * @path /users/{userId}
+     * @allow (get) An authenticated user reads their own profile: `get /users/user_abc` where `auth.uid == 'user_abc'`.
+     * @deny (get) An authenticated user tries to read another user's profile: `get /users/user_xyz` where `auth.uid == 'user_abc'`.
+     * @deny (list) Any user, authenticated or not, tries to list all users: `list /users`.
+     * @principle Restricts access to a user's own data tree and prevents user enumeration.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && isValidUserCreate(userId);
+      allow update: if isExistingOwner(userId) && isImmutableUserFields();
+      allow delete: if isExistingOwner(userId);
+    }
+
+    // ----------------------------------------------------------------------
+    // Collection: kosts
+    // ----------------------------------------------------------------------
+
+    /**
+     * @description Manages Kost (housing) listings. Listings are public to read but writes are restricted to the owner.
+     * @path /kosts/{kostId}
+     * @allow (list) Any visitor (authenticated or not) lists all kosts: `list /kosts`.
+     * @allow (create) An authenticated user creates a new kost listing for themselves: `create /kosts/kost_123` with `{ "userId": "user_abc" }` where `auth.uid == 'user_abc'`.
+     * @deny (update) An authenticated user tries to update a kost listing owned by another user.
+     * @deny (create) An authenticated user tries to create a listing on behalf of another user: `create /kosts/kost_123` with `{ "userId": "user_xyz" }` where `auth.uid == 'user_abc'`.
+     * @principle Enforces public read access with owner-only writes, validated by a denormalized `userId` field.
+     */
+    match /kosts/{kostId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if isValidKostCreate();
+      allow update: if isExistingOwner(resource.data.userId) && isImmutableKostFields();
+      allow delete: if isExistingOwner(resource.data.userId);
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the NgalamKost application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "User's email address.",
+          "format": "email"
+        },
+        "name": {
+          "type": "string",
+          "description": "User's full name."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "URL of the user's avatar image.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "name"
+      ]
+    },
+    "Kost": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Kost",
+      "type": "object",
+      "description": "Represents a kost (student housing) listing.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the kost listing."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the kost listing."
+        },
+        "type": {
+          "type": "string",
+          "description": "Type of kost listing (e.g., OPER_KREDIT, SEWA_BARU)."
+        },
+        "price": {
+          "type": "number",
+          "description": "Price of the kost."
+        },
+        "period": {
+          "type": "string",
+          "description": "Rental period (e.g., Per Bulan, Total 4 Bulan)."
+        },
+        "area": {
+          "type": "string",
+          "description": "Area/neighborhood where the kost is located."
+        },
+        "address": {
+          "type": "string",
+          "description": "Full address of the kost."
+        },
+        "facilities": {
+          "type": "array",
+          "description": "List of facilities available in the kost.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the kost image.",
+          "format": "uri"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the User who created the listing. (Relationship: User 1:N Kost)"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "type",
+        "price",
+        "period",
+        "area",
+        "address",
+        "imageUrl",
+        "userId"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles. Only the authenticated user can access their own data.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user, matching the Firebase Auth UID."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/kosts/{kostId}",
+        "definition": {
+          "entityName": "Kost",
+          "schema": {
+            "$ref": "#/backend/entities/Kost"
+          },
+          "description": "Stores kost listings. Includes the denormalized 'userId' field representing the owner for authorization independence.",
+          "params": [
+            {
+              "name": "kostId",
+              "description": "The unique identifier of the kost listing."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to address the error message indicating a potential permissions issue with the Cloud Firestore API or a lack of proper Internet connection. The structure prioritizes Authorization Independence by avoiding hierarchical dependencies and denormalizing authorization data where necessary. This approach ensures that security rules can be written without relying on potentially costly and complex `get()` operations. It uses structural segregation by storing all user-related data under `/users/{userId}` path to simplify rules and improve data security. The design incorporates Access Modeling principles, utilizing path-based ownership for user-specific data and membership maps for collaborative scenarios (if applicable in future expansions). The key collections are:\n\n1.  `/users/{userId}`: Stores user profiles. This path ensures that only the authenticated user can access and modify their data. This addresses QAPs by isolating user data.\n2.  `/kosts/{kostId}`: Stores all Kost listings. The `userId` field within each kost document explicitly denotes the owner. This denormalization enables simple security rules based on `request.auth.uid == resource.data.userId`. To support QAPs (secure list operations), all kost listings share the same security requirements. Additionally, all the data are stored in the same collection rather than segregating them to `/public_kosts` and `/private_kosts`.\n\nThe structure avoids custom claims (DBAC) by relying solely on the `request.auth.uid` for authorization. Overall, the design promotes clear authorization intent, supports secure list operations (QAPs), and maintains data integrity through ownership and timestamp management."
+  }
+}
