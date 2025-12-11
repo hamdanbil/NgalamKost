@@ -10,5 +10,5 @@ export type Kost = {
   address?: string;
   facilities?: string[];
   imageUrl: string; // Now a direct URL, not an ID
-  userId?: string;
+  userId: string;
 };
