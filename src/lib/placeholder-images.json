@@ -3,44 +3,50 @@
     {
       "id": "kost-suhat",
       "description": "Exterior of a boarding house in Soekarno Hatta area.",
-      "imageUrl": "https://images.unsplash.com/photo-1717565813196-8944b57877f8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxidWlsZGluZyUyMGV4dGVyaW9yfGVufDB8fHx8MTc2NTM2MjA1M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1707376063345-28a1360e28a1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxidWlsZGluZyUyMGV4dGVyaW9yfGVufDB8fHx8MTc2NjMxMDI3OHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "building exterior"
     },
     {
       "id": "kost-sigura",
       "description": "A simple room interior in a boarding house.",
-      "imageUrl": "https://images.unsplash.com/photo-1585128792020-803d29415281?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxyb29tJTIwaW50ZXJpb3J8ZW58MHx8fHwxNzY1NDA1ODMyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1585128792020-803d29415281?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxyb29tJTIwaW50ZXJpb3J8ZW58MHx8fHwxNzY2MzkzOTUzfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "room interior"
     },
     {
       "id": "paviliun-umm",
       "description": "A pavilion for rent near a university.",
-      "imageUrl": "https://images.unsplash.com/photo-1523217582562-09d0def993a6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxob3VzZSUyMGV4dGVyaW9yfGVufDB8fHx8MTc2NTM2MjgzNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1523217582562-09d0def993a6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxob3VzZSUyMGV4dGVyaW9yfGVufDB8fHx8MTc2NjMyOTY0MXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "house exterior"
     },
     {
       "id": "kost-dieng",
       "description": "An exclusive boarding house with a modern look.",
-      "imageUrl": "https://images.unsplash.com/photo-1615406020658-6c4b805f1f30?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBidWlsZGluZ3xlbnwwfHx8fDE3NjUzOTY4Njd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1574848296471-28f79a036f79?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBidWlsZGluZ3xlbnwwfHx8fDE3NjYzMzg0NTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "modern building"
     },
     {
       "id": "default-listing",
       "description": "A generic placeholder for a new listing.",
-      "imageUrl": "https://images.unsplash.com/photo-1653846566698-6775cb53cd43?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxob3VzZSUyMGFwYXJ0bWVudHxlbnwwfHx8fDE3NjU0NDU5Mzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1542309175-9b88d743f89f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxob3VzZSUyMGFwYXJ0bWVudHxlbnwwfHx8fDE3NjY0MjEwNTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "house apartment"
     },
     {
       "id": "house-exterior",
       "description": "A modern minimalist house exterior.",
-      "imageUrl": "https://images.unsplash.com/photo-1568605114967-8130f3a36994?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxob3VzZSUyMGV4dGVyaW9yfGVufDB8fHx8MTc2NTQ1MjgwOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1647579350413-a6ada4e480ed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxob3VzZSUyMGV4dGVyaW9yfGVufDB8fHx8MTc2NjMyOTY0MXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "house exterior"
     },
     {
       "id": "modern-apartment",
       "description": "A modern apartment building.",
-      "imageUrl": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBhcGFydG1lbnR8ZW58MHx8fHwxNzY1NDg1MjYwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1484154218962-a197022b5858?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBhcGFydG1lbnR8ZW58MHx8fHwxNzY2NDIwNzM5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "modern apartment"
+    },
+    {
+      "id": "kost-polinema",
+      "description": "Boarding house room near Polinema.",
+      "imageUrl": "https://images.unsplash.com/photo-1631117127948-1967f5e724cb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxyb29tJTIwc2ltcGxlfGVufDB8fHx8MTc2NjQyMTA1OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "room simple"
     }
   ]
 }
