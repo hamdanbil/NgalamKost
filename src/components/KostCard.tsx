@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { MapPin, Tag } from 'lucide-react';
+import { MapPin, Tag, Bed, Bath, Wifi } from 'lucide-react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { formatPrice } from '@/lib/utils';
@@ -30,8 +30,23 @@ const typeInfo: Record<
   },
 };
 
+const FacilityIcon = ({ facility }: { facility: string }) => {
+  const lowerFacility = facility.toLowerCase();
+  if (lowerFacility.includes('km dalam') || lowerFacility.includes('kamar mandi')) {
+    return <Bath className="h-4 w-4 text-muted-foreground" />;
+  }
+  if (lowerFacility.includes('kasur') || lowerFacility.includes('springbed') || lowerFacility.includes('kamar tidur')) {
+    return <Bed className="h-4 w-4 text-muted-foreground" />;
+  }
+  if (lowerFacility.includes('wifi')) {
+    return <Wifi className="h-4 w-4 text-muted-foreground" />;
+  }
+  return null;
+};
+
+
 export function KostCard({ kost, defaultImage }: KostCardProps) {
-  const { title, type, price, period, area, imageUrl } = kost;
+  const { title, type, price, period, area, imageUrl, facilities, address } = kost;
   const imageSrc = imageUrl || defaultImage?.imageUrl;
   const info = typeInfo[type];
 
@@ -60,7 +75,15 @@ export function KostCard({ kost, defaultImage }: KostCardProps) {
         <h3 className="mb-2 flex-grow font-headline text-lg font-semibold leading-tight">
           {title}
         </h3>
-        <div className="mt-auto space-y-3 text-sm">
+        {address && (
+            <p className="mb-2 text-sm text-muted-foreground line-clamp-2">{address}</p>
+        )}
+        <div className="mt-auto space-y-3">
+          <div className="flex items-center space-x-2">
+            {facilities?.slice(0, 3).map((facility, index) => (
+                <FacilityIcon key={index} facility={facility} />
+            ))}
+          </div>
           <p className="text-2xl font-bold text-primary">{formatPrice(price)}</p>
           <div className="flex items-center text-muted-foreground">
             <Tag className="mr-2 h-4 w-4" />
